@@ -1,5 +1,6 @@
 import type { Engine } from '../engine/engine';
 import type { Control, Fact, Part, StageDef } from '../engine/types';
+import { fresh, zh } from '../zh';
 import { h } from './dom';
 import { Finder } from './finder';
 
@@ -71,7 +72,7 @@ export class Panel {
       else body.push(h('p', { class: 'story' }, def.story), def.facts.length ? factList(def.facts) : null);
       if (def.menu) body.push(this.menu(def));
     }
-    if (def.finder) body.push(this.finder.el);
+    if (def.finder) body.push(fresh(this.finder.el));
     if (this.engine.controls.length) body.push(h('section', { class: 'controls' }, ...this.engine.controls.map((c) => this.control(c))));
     // Moving the search box would close the keyboard while someone is typing.
     const typing = this.finder.el.contains(document.activeElement) ? (document.activeElement as HTMLElement) : null;
@@ -127,7 +128,7 @@ export class Panel {
     const val = h('output', {}, c.format(c.value));
     const input = h('input', { type: 'range', min: c.min, max: c.max, step: c.step, value: c.value, 'aria-label': c.label });
     const show = () => {
-      val.textContent = c.format(c.value);
+      val.textContent = zh(c.format(c.value));
       input.style.setProperty('--fill', `${((c.value - c.min) / (c.max - c.min)) * 100}%`);
     };
     input.addEventListener('input', () => {
@@ -146,7 +147,7 @@ export class Panel {
 
   update() {
     for (const [el, f] of this.readouts) {
-      const s = f();
+      const s = zh(f());
       if (el.textContent !== s) el.textContent = s;
     }
     this.sliders.forEach((f) => f());

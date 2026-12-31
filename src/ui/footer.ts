@@ -1,5 +1,6 @@
 import type { Engine } from '../engine/engine';
 import { formatLength, niceLength } from '../engine/units';
+import { attr, zh } from '../zh';
 import { h } from './dom';
 
 const BIG_CHIP = 0.215;
@@ -29,7 +30,7 @@ export class Footer {
     this.compare = b('Familiar objects', () => engine.setCompare(!engine.compare));
     this.move = b('Move', () => engine.setMoving(!engine.moving));
     this.move.className = 'move';
-    this.move.title = 'Slide the view instead of turning it. Dragging with the right mouse button, or with Shift, always does.';
+    attr(this.move, 'title', 'Slide the view instead of turning it. Dragging with the right mouse button, or with Shift, always does.');
     this.el = h('footer', { class: 'footer' },
       h('div', { class: 'scalebar' }, this.len, this.bar, this.analogy),
       h('div', { class: 'actions' }, this.down, this.up, this.move, this.tour, this.compare),
@@ -70,6 +71,7 @@ export class Footer {
   }
 }
 
-function set(el: HTMLElement, s: string) {
+function set(el: HTMLElement, en: string) {
+  const s = zh(en);
   if (el.textContent !== s) el.textContent = s;
 }

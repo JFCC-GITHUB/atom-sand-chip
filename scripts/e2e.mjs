@@ -16,6 +16,7 @@ async function open(viewport, hash = '', more = {}) {
   const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   browsers.push(browser);
   const page = await browser.newPage({ viewport, ...more });
+  await page.addInitScript(() => localStorage.setItem('zh-lang', 'en')); // the visits look for English words
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
   await page.goto(url + hash);
