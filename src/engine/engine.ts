@@ -7,10 +7,13 @@ import { LITE } from './device';
 import { direct, globals, graded, Kit } from './kit';
 import { pickPart } from './pick';
 import type { Part, StageDef, StageRuntime, Vec3 } from './types';
+import { fitStage, type Fit } from './fit';
 import { add, ancestry, carried, clamp, currentIndex, dragged, focusAt, leaned, mix, pathThrough, progressAt, shift, visibility, type PlacedStage, type Registry } from './zoom';
 
 /** World units across the framed width. Everything on screen is always about this big. */
 const VIEW = 10;
+/** How far to go into a stage that nothing lies below, as a share of its width. */
+const CLOSEST = 0.2;
 const FOV = 30;
 const MAX_RATE = 1.5; // decades per second while flying
 /** Enough for a sharp 1440p image. Beyond this, extra pixels cost more than they show. */
@@ -355,11 +358,12 @@ export class Engine {
     this.stopTour();
     if (this.pending) return;
     const to = add(this.tpan, dragged(dx, dy, this.look.yaw, this.look.pitch), 1 / this.pixelsFor(1));
-    // No further than the things on show.
+    // Not much further than the things on show. Seen from above, reaching the top of a tall one takes a longer way along the floor.
     const { def, origin } = this.current;
     const { min, max } = extent(def);
+    const spare = this.width * 0.2 + ((max[1] - min[1]) * def.unit) / 2;
     const at = add(focusAt(this.path, this.width), this.lean);
-    this.tpan = to.map((v, k) => clamp(v, Math.min(0, origin[k] + min[k] * def.unit - at[k]), Math.max(0, origin[k] + max[k] * def.unit - at[k]))) as Vec3;
+    this.tpan = to.map((v, k) => clamp(v, Math.min(0, origin[k] + min[k] * def.unit - at[k]) - spare, Math.max(0, origin[k] + max[k] * def.unit - at[k]) + spare)) as Vec3;
   }
   /** True when the view has been moved well away from where the route would put it. */
   get panned(): boolean {
@@ -481,7 +485,7 @@ export class Engine {
     const root = this.built.get(modelOf(cur.def))?.kit.root;
     // A table of chips stays in view long after the zoom has begun.
     const crowd = r < 0.62 && cur.def.parts.some((p) => p.brief);
-    if (!root?.visible || r > 1.9 || r < (crowd ? 0.12 : 0.42)) return [];
+    if (!root?.visible || r > 1.9 || r < (crowd ? 0.12 : cur === this.path[this.path.length - 1] ? CLOSEST * 0.99 : 0.42)) return [];
     const { w, h } = this.view;
     const v = new THREE.Vector3();
     return this.visibleParts()
@@ -535,7 +539,7 @@ export class Engine {
 
   private clampZ(z: number) {
     const leaf = this.path[this.path.length - 1];
-    return clamp(z, Math.log10(leaf.width * 0.55), Math.log10(this.path[0].width * 1.25));
+    return clamp(z, Math.log10(leaf.width * CLOSEST), Math.log10(this.path[0].width * 1.25));
   }
   private settle() {
     this.z = this.target;
@@ -682,9 +686,23 @@ export class Engine {
     const half = Math.tan((FOV * Math.PI) / 360);
     const forWidth = (VIEW / 2 / half) * (h / freeW);
     const forHeight = ((VIEW * 0.66) / 2 / half) * (h / freeH);
-    globals.camDist.value = Math.max(forWidth, forHeight);
-    this.camera.setViewOffset(w, h, (right - left) / 2, bottom / 2, w, h);
-    this.camera.updateProjectionMatrix();
+    this.dist = Math.max(forWidth, forHeight);
+    this.fits.clear();
+    this.frameStage(this.fitOf(this.current.def));
+  }
+  /** The usual distance of the camera. Tall stages need a little more. */
+  private dist = 11;
+  private fits = new Map<StageDef, Fit>();
+  private fitOf(def: StageDef): Fit {
+    let f = this.fits.get(def);
+    if (!f) this.fits.set(def, (f = fitStage(def, this.dist, VIEW, { half: Math.tan((FOV * Math.PI) / 360), h: this.view.h, freeH: Math.max(120, this.view.h - this.inset.bottom) })));
+    return f;
+  }
+  private frameStage({ back, down }: Fit) {
+    const { w, h } = this.view;
+    const { left, right, bottom } = this.inset;
+    globals.camDist.value = this.dist * back;
+    this.camera.setViewOffset(w, h, (right - left) / 2, bottom / 2 - down, w, h);
   }
 
   private frame(now: number) {
@@ -724,6 +742,8 @@ export class Engine {
     const { i, t } = progressAt(this.path, w);
     const a = this.path[i].def;
     const b = this.path[Math.min(i + 1, this.path.length - 1)].def;
+    const [fa, fb] = [this.fitOf(a), this.fitOf(b)];
+    this.frameStage({ back: fa.back * (fb.back / fa.back) ** t, down: mix(fa.down, fb.down, t) });
 
     const ease = 1 - Math.exp(-9 * grip * pace);
     const o = this.orbit;

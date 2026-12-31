@@ -31,6 +31,7 @@
 | `src/ui/finder.ts` | 搜尋結果數量用 `text()` |
 | `src/ui/footer.ts` | `set()` 開頭用 `zh()`；「Move」按鈕的 `title` 用 `attr()` |
 | `src/main.ts` | 載入 `./zh/site`；分頁標題用 `setTitle()`；`app.append()` 加上 `switches()` |
+| `src/engine/engine.ts` | 不是翻譯，是縮放的修正：`resize()` 和 `frame()` 用 `fitStage()`（在新檔 `src/engine/fit.ts`）讓高的場景完整入鏡；`CLOSEST` 是最底層能拉多近；`move()` 的 `spare` 讓畫面能多移一點 |
 | `scripts/e2e.mjs` | 開頁前選英文，因為腳本用英文找按鈕 |
 | `README.md` | 標題下方的中文連結，以及「About this fork」引言區塊；其餘都是原作者的內容 |
 
