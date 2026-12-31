@@ -7,7 +7,7 @@
 | 檔案 | 內容 |
 | --- | --- |
 | `strings.ts` | 晶圓頁和共用介面的對照表。`ROWS` 是整句：英文、大人版、孩子版（和大人版相同就省略）。`RULES` 是含名稱的句型 |
-| `site.json` | 其他各頁的對照表，一句一行，順序同上。英文裡的 `#` 代表任何數字，中文的 `#` 依序填入，`{2}` 指第二個數字。多句的段落會自動拆開，一句一句查 |
+| `site.json` | 其他各頁的對照表，一句一行，順序同上。英文裡的 `#` 代表任何數字，中文的 `#` 依序填入，`{2}` 指第二個數字。多句的段落會自動拆開，一句一句查。孩子版寫成空字串 `""`，就是略過這一句 |
 | `readings.ts` | 破音字和「一」「不」的變調。`長1晶` 表示「長」選字體裡的第二個讀音（U+E01E1） |
 | `index.ts` | 替換、開關、記住選擇（`localStorage` 的 `zh-lang` 和 `zh-age`） |
 | `zh.css` | 中文和孩子版的樣式、字體 |
@@ -26,7 +26,7 @@
 | `index.html` | `<script src>` 改成 `/src/zh/boot.ts`；`og:url`、`og:image` 改成這個網站的網址 |
 | `src/ui/dom.ts` | `h()` 的屬性用 `attr()`，文字用 `text()` |
 | `src/ui/panel.ts` | 滑桿數值和 `update()` 的即時文字用 `zh()`；搜尋區放進面板時用 `fresh()` |
-| `src/ui/labels.ts` | 往上讓位的次數從 4 改成 9，因為中文標籤比較長；`id` 後面加 `version()`，換語言時重做標籤；游標下的名稱（`peek`）用 `zh()` |
+| `src/ui/labels.ts` | `widths` 記住場景裡文字的寬度，標籤會避開它們（英文版也適用）；往上讓位的次數從 4 改成 9，因為中文標籤比較長；`id` 後面加 `version()`，換語言時重做標籤；游標下的名稱（`peek`）用 `zh()` |
 | `src/ui/ruler.ts` | `aria-valuetext` 用 `attr()`；各站名稱用 `text(…, brief)`，窄的地方不附英文 |
 | `src/ui/finder.ts` | 搜尋結果數量用 `text()` |
 | `src/ui/footer.ts` | `set()` 開頭用 `zh()`；「Move」按鈕的 `title` 用 `attr()` |

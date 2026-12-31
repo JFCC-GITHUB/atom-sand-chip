@@ -14,6 +14,7 @@ export class Labels {
   private tags = new Map<string, Tag>();
   private stage = '';
   private captions: HTMLElement[] = [];
+  private widths: number[] = [];
 
   /** Names for whatever is pointed at or picked and has no label showing. */
   private peeks = [0, 1].map(() => h('div', { class: 'peek', hidden: true }, h('b', {}), h('small', {})));
@@ -27,6 +28,7 @@ export class Labels {
       this.tags.clear();
       this.captions = (this.engine.current.def.captions ?? []).map((c) => h('span', { class: 'caption' }, c.text));
       this.el.replaceChildren(...this.captions, ...this.peeks);
+      this.widths = this.captions.map((el) => el.offsetWidth);
     }
     const aimed = this.engine.next?.id;
     const placed: [number, number, number][] = [];
@@ -45,7 +47,7 @@ export class Labels {
       last = spots[i].y;
       const x = small ? Math.max(minX, spots[i].x) : spots[i].x;
       el.style.transform = `translate(${x.toFixed(1)}px, ${last.toFixed(1)}px)`;
-      if (small) placed.push([x + 20, last, 44]);
+      placed.push([x + this.widths[i] / 2, last, this.widths[i]]);
     });
     const rank = (p: Part) => (p.id === this.engine.selected?.id ? 0 : p.enter && p.enter === aimed ? 1 : 2);
     const { left, right, bottom } = this.engine.margins;

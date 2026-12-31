@@ -66,8 +66,8 @@ const SHARED: Row[] = [
   ['Chip Descent needs WebGPU or WebGL 2. Turn on hardware acceleration in your browser settings, or open this page in a current version of Chrome, Edge, Firefox or Safari.', '這個網頁需要 WebGPU 或 WebGL 2。請在瀏覽器設定裡開啟硬體加速（Hardware Acceleration），或改用新版的 Chrome、Edge、Firefox 或 Safari。'],
 
   // panel
-  ['Drag with two fingers to move around, and pinch to zoom. Hold one finger down to read the names.', '用兩根手指拖曳可以移動，張開或捏合可以縮放。按住一根手指可以看名稱。'],
-  ['Drag with the right mouse button to move around, or hold Shift and drag. Scroll to zoom.', '按住滑鼠右鍵拖曳可以移動，或按住 Shift 再拖曳。滾動滾輪可以縮放。'],
+  ['Drag with two fingers to move around, and pinch to zoom. Hold one finger down to read the names.', '用兩根手指拖曳可以移動，張開或捏合可以縮放。按住一根手指可以看名稱。', '兩根手指可以移動和縮放。按住一下可以看名稱。'],
+  ['Drag with the right mouse button to move around, or hold Shift and drag. Scroll to zoom.', '按住滑鼠右鍵拖曳可以移動，或按住 Shift 再拖曳。滾動滾輪可以縮放。', '按住滑鼠右鍵可以移動，滾動滾輪可以縮放。'],
   ['Zoom is aimed here. Pinch, or tap again.', '已經對準這裡。張開兩根手指，或再點一下就進去。'],
   ['Zoom is aimed here. Scroll in, or click again.', '已經對準這裡。滾動滾輪，或再點一下就進去。'],
   ['Zoom in', '放大'],
