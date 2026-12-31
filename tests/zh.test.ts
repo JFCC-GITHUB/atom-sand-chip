@@ -102,6 +102,10 @@ describe('Chinese', () => {
     expect(translate('1.4 trillion', false)).toBe('1.4 兆');
     expect(translate('2.3 million', false)).toBe('230 萬');
   });
+  it('spells out nanometres', () => {
+    for (const [en, want] of [['20 nm', '20 奈米'], ['Samsung 2 nm', 'Samsung 2 奈米'], ['2016, 16 nm', '2016 年，16 奈米']]) expect(translate(en, false)?.replaceAll('\u00a0', ' ')).toBe(want);
+    expect(all.filter((s) => /(\d\s?|每 )nm/.test(translate(s, false) ?? ''))).toEqual([]);
+  });
   it('leaves unknown text alone', () => {
     expect(translate('A sentence nobody has translated.', true)).toBeUndefined();
     expect(translate('About 12 mm across, with a rim', false)).toBeUndefined();

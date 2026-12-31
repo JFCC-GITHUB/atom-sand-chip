@@ -27,7 +27,7 @@
 | `src/ui/dom.ts` | `h()` 的屬性用 `attr()`，文字用 `text()` |
 | `src/ui/panel.ts` | 滑桿數值和 `update()` 的即時文字用 `zh()`；搜尋區放進面板時用 `fresh()` |
 | `src/ui/labels.ts` | `widths` 記住場景裡文字的寬度，標籤會避開它們（英文版也適用）；往上讓位的次數從 4 改成 9，因為中文標籤比較長；`id` 後面加 `version()`，換語言時重做標籤；游標下的名稱（`peek`）用 `zh()` |
-| `src/ui/ruler.ts` | `aria-valuetext` 用 `attr()`；各站名稱用 `text(…, brief)`，窄的地方不附英文 |
+| `src/ui/ruler.ts` | 目前尺寸的讀數用 `zh()`；`aria-valuetext` 用 `attr()`；各站名稱用 `text(…, brief)`，窄的地方不附英文 |
 | `src/ui/finder.ts` | 搜尋結果數量用 `text()` |
 | `src/ui/footer.ts` | `set()` 開頭用 `zh()`；「Move」按鈕的 `title` 用 `attr()` |
 | `src/main.ts` | 載入 `./zh/site`；分頁標題用 `setTitle()`；`app.append()` 加上 `switches()` |

@@ -63,10 +63,13 @@ function chinese(en: string, kid: boolean): string | undefined {
   return all.includes(undefined) ? undefined : all.join('');
 }
 
+/** Chinese spells out nanometres, also in figures that are otherwise the same in both languages. */
+const nano = (s: string) => s.replace(/nm([²³])/g, (_, p) => `${p === '²' ? '平方' : '立方'}奈米`).replace(/(\d)[ \u00a0]?nm(?![A-Za-z])/g, '$1\u00a0奈米');
+
 /** The Chinese for one English text, or undefined where there is none yet. */
 export function translate(en: string, kid: boolean): string | undefined {
   const s = chinese(en.replaceAll('\u00a0', ' ').trim(), kid);
-  return s && kid ? read(s) : s;
+  return s && (kid ? read(nano(s)) : nano(s));
 }
 
 const stored = (key: string) => {

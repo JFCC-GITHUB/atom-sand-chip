@@ -157,4 +157,6 @@ export const RULES: [RegExp, (m: string[], t: (s: string) => string, kid: boolea
   [/^Drawn by (.+?) with (WebGPU|WebGL 2)(?:, (\d+) fps)?\.(?: (.+))?$/, ([, gpu, api, fps, more], t) => `繪圖：${t(gpu)}，${api}${fps ? `，${fps} fps` : ''}。${more ? t(more) : ''}`],
   [/^([\d,]+) chips?$/, ([, n]) => `${n} 顆晶片`],
   [/^(\d{4})s$/, ([, y]) => `${y} 年代`],
+  // Last, for figures that no rule above has taken: index.ts spells the unit.
+  [/^(.*\d) nm$/, ([s]) => s],
 ];

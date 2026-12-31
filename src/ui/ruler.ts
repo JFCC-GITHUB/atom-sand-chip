@@ -1,7 +1,7 @@
 import type { Engine } from '../engine/engine';
 import { formatLength } from '../engine/units';
 import { clamp } from '../engine/zoom';
-import { attr, brief, text as say } from '../zh';
+import { attr, brief, text as say, zh } from '../zh';
 import { h } from './dom';
 
 const TOP = 1.3; // 20 m
@@ -112,7 +112,7 @@ export class Ruler {
     const y = clamp(this.y(width), 0, 100);
     this.marker.style.top = `${y}%`;
     this.marker.setAttribute('aria-valuenow', y.toFixed(0));
-    const text = formatLength(width, 2);
+    const text = zh(formatLength(width, 2));
     if (this.readout.textContent !== text) {
       this.readout.textContent = text;
       attr(this.marker, 'aria-valuetext', `${text} across, ${current.def.title}`);
