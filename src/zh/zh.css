@@ -54,3 +54,4 @@
   [data-zh='kid'] .panel h1 { font-size: 30px; }
   [data-zh='kid'] :is(.actions button, .zh-switches button) { font-size: 18px; padding: 4px 8px; }
 }
+[data-zh] .caption { line-height: 19px; }
