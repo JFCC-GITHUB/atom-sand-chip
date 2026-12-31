@@ -1,6 +1,6 @@
 # Chip Descent
 
-[正體中文說明](README.zh-TW.md)
+[正體中文說明](.github/README.md)
 
 > **About this fork.** It adds Traditional Chinese, as used in Taiwan, to [robertwt7/chipsimulator](https://github.com/robertwt7/chipsimulator). The 3D scenes are the original author's, unchanged. Everything below this box is the original README.
 >

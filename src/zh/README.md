@@ -14,7 +14,7 @@
 | `fonts/` | 源石注音黑體的子集、授權檔、產生子集的 `build.py`，以及各字讀音 `readings.json` |
 | `readings.txt` | 測試產生的清單：孩子版每一句、每個字實際顯示的注音，供人核對 |
 
-測試在 `tests/zh.test.ts`。
+測試在 `tests/zh.test.ts`。專案首頁顯示的中文說明是 `.github/README.md`：GitHub 會優先顯示這個資料夾裡的 README，所以根目錄的 `README.md` 可以留給原作者的英文版。
 
 ## 原檔裡的接點
 
