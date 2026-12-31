@@ -99,3 +99,5 @@
   [data-zh='kid'] .tag { font-size: 17px; }
   [data-zh='kid'] .actions button { font-size: 17px; padding: 3px 8px; }
 }
+/* Titles break at spaces and commas only, so that a unit such as 奈米 stays in one piece. */
+[data-zh] .panel h1 { word-break: keep-all; }
