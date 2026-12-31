@@ -21,7 +21,6 @@
 | 大人版 | 孩子版（有注音） |
 | --- | --- |
 | ![大人版：長晶](../docs/screenshots/zh/pc-adult-1.webp) | ![孩子版：長晶](../docs/screenshots/zh/pc-kid-1.webp) |
-| ![大人版：電晶體](../docs/screenshots/zh/pc-adult-transistor.webp) | ![孩子版：電晶體](../docs/screenshots/zh/pc-kid-transistor.webp) |
 | <img src="../docs/screenshots/zh/phone-adult-8.webp" width="260" alt="手機上的大人版"> | <img src="../docs/screenshots/zh/phone-kid-8.webp" width="260" alt="手機上的孩子版"> |
 
 ## 一次完整的下降
