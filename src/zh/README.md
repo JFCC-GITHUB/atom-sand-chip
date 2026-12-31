@@ -6,8 +6,7 @@
 
 | 檔案 | 內容 |
 | --- | --- |
-| `strings.ts` | 晶圓頁和共用介面的對照表。`ROWS` 是整句：英文、大人版、孩子版（和大人版相同就省略）。`RULES` 是含名稱的句型 |
-| `site.json` | 其他各頁的對照表，一句一行，順序同上。英文裡的 `#` 代表任何數字，中文的 `#` 依序填入，`{2}` 指第二個數字。多句的段落會自動拆開，一句一句查 |
+| `strings.ts` | 對照表。`ROWS` 是整句：英文、大人版、孩子版（和大人版相同就省略）。`RULES` 是含數字或名稱的句子 |
 | `readings.ts` | 破音字和「一」「不」的變調。`長1晶` 表示「長」選字體裡的第二個讀音（U+E01E1） |
 | `index.ts` | 替換、開關、記住選擇（`localStorage` 的 `zh-lang` 和 `zh-age`） |
 | `zh.css` | 中文和孩子版的樣式、字體 |
@@ -15,7 +14,7 @@
 | `fonts/` | 源石注音黑體的子集、授權檔、產生子集的 `build.py`，以及各字讀音 `readings.json` |
 | `readings.txt` | 測試產生的清單：孩子版每一句、每個字實際顯示的注音，供人核對 |
 
-測試在 `tests/zh.test.ts`，`tests/zh-said.ts` 會把每一頁跑過一遍，收集畫面上會出現的文字。專案首頁顯示的中文說明是 `.github/README.md`：GitHub 會優先顯示這個資料夾裡的 README，所以根目錄的 `README.md` 可以留給原作者的英文版。
+測試在 `tests/zh.test.ts`。專案首頁顯示的中文說明是 `.github/README.md`：GitHub 會優先顯示這個資料夾裡的 README，所以根目錄的 `README.md` 可以留給原作者的英文版。
 
 ## 原檔裡的接點
 
@@ -27,10 +26,10 @@
 | `src/ui/dom.ts` | `h()` 的屬性用 `attr()`，文字用 `text()` |
 | `src/ui/panel.ts` | 滑桿數值和 `update()` 的即時文字用 `zh()`；搜尋區放進面板時用 `fresh()` |
 | `src/ui/labels.ts` | `id` 後面加 `version()`，換語言時重做標籤；游標下的名稱（`peek`）用 `zh()` |
-| `src/ui/ruler.ts` | `aria-valuetext` 用 `attr()`；各站名稱用 `text(…, brief)`，窄的地方不附英文 |
+| `src/ui/ruler.ts` | `aria-valuetext` 用 `attr()` |
 | `src/ui/finder.ts` | 搜尋結果數量用 `text()` |
 | `src/ui/footer.ts` | `set()` 開頭用 `zh()`；「Move」按鈕的 `title` 用 `attr()` |
-| `src/main.ts` | 載入 `./zh/site`；分頁標題用 `setTitle()`；`app.append()` 加上 `switches()` |
+| `src/main.ts` | 分頁標題用 `setTitle()`；`app.append()` 加上 `switches()` |
 | `scripts/e2e.mjs` | 開頁前選英文，因為腳本用英文找按鈕 |
 | `README.md` | 標題下方的中文連結，以及「About this fork」引言區塊；其餘都是原作者的內容 |
 
@@ -46,15 +45,11 @@
    git merge upstream/master
    ```
 
-2. `npm ci`，再跑 `npx vitest run zh`（約 15 秒）。缺中文的句子會列在 `add these to …` 下面，前面標出是哪一頁，原作者已經刪掉的句子也會列出來。還沒補之前，網站照常運作，那幾句顯示英文。
-3. 在 `site.json`（各頁）或 `strings.ts`（共用介面）補上中文。一段裡只要有一句沒翻，整段都會顯示英文。孩子版有破音字，就在 `readings.ts` 加詞；「一」「不」後面的字是四聲或輕聲，就加進 `FALLING`。
+2. `npm ci`，再跑 `npx vitest run zh`。缺中文的句子會列在 `add these to src/zh/strings.ts` 下面，原作者已經刪掉的句子也會列出來。還沒補之前，網站照常運作，那幾句顯示英文。
+3. 在 `strings.ts` 補上中文。孩子版有破音字，就在 `readings.ts` 加詞。
 4. 有新的字，就重做字體：`pip install fonttools brotli`，然後 `python3 src/zh/fonts/build.py`。
 5. `npx vitest run zh -u` 更新 `readings.txt`，用教育部辭典核對有變動的那幾行。
 6. `npm run check`、`npm run build`，看過畫面再推上去。推到 `master` 就會自動發布。
-
-## 保留英文的地方
-
-公司名、產品名、晶片型號、單位、音名，以及 AND、OR、XOR、CPU、SRAM 這類通用縮寫。
 
 ## 讀音的依據
 

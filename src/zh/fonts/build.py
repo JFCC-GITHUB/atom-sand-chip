@@ -20,11 +20,9 @@ HERE = Path(__file__).parent
 SELECTORS = 0xE01E0
 
 get = lambda url: urllib.request.urlopen(url).read()
-text = ''.join((HERE.parent / f).read_text('utf8') for f in ('strings.ts', 'index.ts'))
-# The grown-up text is not drawn in this font, so only what children see counts.
-text += ''.join(row[-1] for row in json.loads((HERE.parent / 'site.json').read_text('utf8')))
+text = ''.join((HERE.parent / f).read_text('utf8') for f in ('strings.ts', 'readings.ts', 'index.ts'))
 chars = sorted(set(re.findall(r'[\u3400-\u9fff]', text)))
-picks = sorted(set(int(d) for d in re.findall(r'[\u3400-\u9fff]([1-9])', (HERE.parent / 'readings.ts').read_text('utf8'))))
+picks = sorted(set(int(d) for d in re.findall(r'[\u3400-\u9fff](\d)', (HERE.parent / 'readings.ts').read_text('utf8'))))
 
 fonts = zipfile.ZipFile(io.BytesIO(get(f'https://github.com/ButTaiwan/bpmfvs/releases/download/{TAG}/BpmfGenSekiGothic.zip')))
 for weight in 'MB':
