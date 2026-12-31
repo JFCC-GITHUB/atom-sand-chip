@@ -28,7 +28,7 @@
 [data-zh='kid'] .panel .readout { font-size: 22px; }
 [data-zh='kid'] :is(.actions button, .zh-switches button) { font-size: 20px; line-height: 1.5; padding: 5px 10px; white-space: nowrap; }
 [data-zh='kid'] .facts div { flex-wrap: wrap; justify-content: flex-start; gap: 0 16px; }
-[data-zh='kid'] .facts :is(dt, dd) { max-width: none; text-align: left; }
+[data-zh='kid'] .facts :is(dt, dd) { flex: 0 1 auto; max-width: 100%; text-align: left; }
 [data-zh='kid'] .finder li small { font-size: 18px; }
 @media (min-width: 1360px) {
   [data-zh='kid'] body { font-size: 28px; }
