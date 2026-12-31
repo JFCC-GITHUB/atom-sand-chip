@@ -1,3 +1,5 @@
+import { keep, UNIT } from './units';
+
 /** English as the original writes it, then the grown-up text, then the children's text where it differs. */
 export type Row = [en: string, zh: string, kid?: string];
 
@@ -10,7 +12,7 @@ const WAFER: Row[] = [
   ['Flaws assumed', '假設的缺陷（Defect）', '假設的小瑕疵（Defect）'],
 
   // parts
-  ['Silicon crystal', '晶棒（Silicon Ingot）'],
+  ['Silicon crystal', '單晶矽（Silicon Crystal）'],
   ['One unbroken crystal, 300 mm across. The same atomic pattern runs from end to end.', '一整根完整的單晶（Single Crystal），直徑 300 mm，從頭到尾都是同一種原子排列。', '一整根完整的大晶體，裡面的原子從頭到尾都排得一樣整齊。'],
   ['Melted silicon', '熔融矽（Molten Silicon）', '熔化的矽（Molten Silicon）'],
   ['Held in a bowl of quartz. A little oxygen from the bowl dissolves into the crystal and makes it stronger.', '裝在石英坩堝（Quartz Crucible）裡。坩堝會有少量的氧溶進晶體，讓晶體更堅固。', '裝在很耐熱的石英（Quartz）碗裡。碗裡有一點點氧會跑進晶體，讓晶體更堅固。'],
@@ -66,8 +68,8 @@ const SHARED: Row[] = [
   ['Chip Descent needs WebGPU or WebGL 2. Turn on hardware acceleration in your browser settings, or open this page in a current version of Chrome, Edge, Firefox or Safari.', '這個網頁需要 WebGPU 或 WebGL 2。請在瀏覽器設定裡開啟硬體加速（Hardware Acceleration），或改用新版的 Chrome、Edge、Firefox 或 Safari。'],
 
   // panel
-  ['Drag with two fingers to move around, and pinch to zoom. Hold one finger down to read the names.', '用兩根手指拖曳可以移動，張開或捏合可以縮放。按住一根手指可以看名稱。'],
-  ['Drag with the right mouse button to move around, or hold Shift and drag. Scroll to zoom.', '按住滑鼠右鍵拖曳可以移動，或按住 Shift 再拖曳。滾動滾輪可以縮放。'],
+  ['Drag with two fingers to move around, and pinch to zoom. Hold one finger down to read the names.', '用兩根手指拖曳可以移動，張開或捏合可以縮放。按住一根手指可以看名稱。', '兩根手指可以移動和縮放。按住一下可以看名稱。'],
+  ['Drag with the right mouse button to move around, or hold Shift and drag. Scroll to zoom.', '按住滑鼠右鍵拖曳可以移動，或按住 Shift 再拖曳。滾動滾輪可以縮放。', '按住滑鼠右鍵可以移動，滾動滾輪可以縮放。'],
   ['Zoom is aimed here. Pinch, or tap again.', '已經對準這裡。張開兩根手指，或再點一下就進去。'],
   ['Zoom is aimed here. Scroll in, or click again.', '已經對準這裡。滾動滾輪，或再點一下就進去。'],
   ['Zoom in', '放大'],
@@ -108,14 +110,11 @@ const SHARED: Row[] = [
   // finder
   ['All kinds', '所有種類'],
   ['Processors', '處理器'],
-  ['Graphics', '繪圖晶片'],
   ['Phones and devices', '手機與行動裝置'],
   ['Microcontrollers', '微控制器'],
-  ['Sound', '音效'],
   ['Support chips', '支援晶片'],
   ['Signal processors', '訊號處理器'],
   ['Timers, amplifiers, gates', '計時器、放大器、邏輯閘'],
-  ['Memory', '記憶體'],
   ['Programmable logic', '可程式化邏輯'],
   ['AI', '人工智慧（AI）'],
   ['Image sensors', '影像感測器'],
@@ -131,13 +130,27 @@ const SHARED: Row[] = [
 export const ROWS = [...WAFER, ...SHARED];
 
 /** Sentences with numbers or names in them. `t` translates a piece. `kid` is true in the children's version. */
+const NOUN: Record<string, string> = {
+  processor: '處理器', 'graphics chip': '繪圖晶片', 'system on a chip': '系統單晶片（SoC）', microcontroller: '微控制器', 'basic chip': '基本晶片', 'sound chip': '音效晶片', 'support chip': '支援晶片', 'memory chip': '記憶體晶片',
+  'programmable logic chip': '可程式化邏輯晶片（FPGA）', 'AI processor': '人工智慧（AI）處理器', 'image sensor': '影像感測器', 'signal processor': '訊號處理器', 'switch chip': '交換晶片', 'timer chip': '計時器晶片', 'amplifier chip': '放大器晶片', 'logic chip': '邏輯晶片',
+};
+const NOUNS = Object.keys(NOUN).join('|');
+const process = (s: string) => (s === 'process unknown' ? '製程不詳' : s);
+
 export const RULES: [RegExp, (m: string[], t: (s: string) => string, kid: boolean) => string][] = [
   [/^(\d+) of (\d+)$/, ([, a, b]) => `第 ${a} 步，共 ${b} 步`],
   [/^(\d+) × (\d+) mm$/, ([s]) => s],
   [/^([\d.]+) per cm²$/, ([, n]) => `每 cm² 有 ${n} 個`],
   [/^([\d,]+) whole chips fit\. ([\d,]+) of them work, or (\d+)%\.$/, ([, all, good, pct], _, kid) => (kid ? `一片可以放 ${all} 顆晶粒，其中 ${good} 顆是好的，也就是 ${pct}%。` : `放得下 ${all} 顆完整的晶粒，其中 ${good} 顆是好的，良率（Yield）${pct}%。`)],
+  [/^Received (.+?)(\.?)$/, ([, letters, end]) => `收到 ${letters}${end && '。'}`],
+  [/^(.+), (taken apart|opened up)$/, ([, chip, how]) => `${how === 'opened up' ? '打開' : '拆開'}的 ${keep(chip)}`],
+  // Catalogue chips. Names of companies and products stay as they are.
+  [/^(?:(.*?) )?Sold as (.+)\.$/, ([, before, names], t) => `${before ? t(before) : ''}產品名稱：${keep(names.replace(/ and others$/, ''))}${names.endsWith(' and others') ? ' 等' : ''}。`],
+  [new RegExp(`^(.+) (${NOUNS}), (\\d{4})\\.$`), ([, maker, noun, year]) => `${maker} 的${NOUN[noun]}，${year} 年。`],
+  [new RegExp(`^An? (${NOUNS}) from (\\d{4})\\.$`), ([, noun, year]) => `${year} 年的${NOUN[noun]}。`],
+  [/^(?:(.+), )?(\d{4}), (process unknown|[\d.]+ (?:nm|µm)|18A)$/, ([, maker, year, made]) => `${maker ? `${maker}，` : ''}${year} 年，${process(made)}`],
   [/^(.+) \| Chip Descent$/, ([, title], t) => `${t(title)} | ${t('Chip Descent')}`],
-  [/^Zoom into (.+)$/, ([, s], t) => `放大：${t(s.replace(/^the /, 'The '))}`],
+  [/^Zoom into (.+)$/, ([, s], t) => `放大：${t(s.replace(/^the /, 'The ')).replace(/（[^）]*）/g, '')}`],
   [/^([\d.,]+ [a-zµ]+) across, ([A-Z].*)$/, ([, len, title], t) => `畫面寬 ${len}，${t(title)}`],
   [/^Seen this small, the wafer-scale chip would be (.+) wide\.$/, ([, len]) => `縮到這麼小，晶圓級晶片（Wafer-Scale Chip）只有 ${len} 寬。`],
   [/^Magnified this much, the wafer-scale chip would be (.+) wide\.$/, ([, len]) => `放到這麼大，晶圓級晶片（Wafer-Scale Chip）會有 ${len} 寬。`],
@@ -146,4 +159,7 @@ export const RULES: [RegExp, (m: string[], t: (s: string) => string, kid: boolea
   [/^Drawn by (.+?) with (WebGPU|WebGL 2)(?:, (\d+) fps)?\.(?: (.+))?$/, ([, gpu, api, fps, more], t) => `繪圖：${t(gpu)}，${api}${fps ? `，${fps} fps` : ''}。${more ? t(more) : ''}`],
   [/^([\d,]+) chips?$/, ([, n]) => `${n} 顆晶片`],
   [/^(\d{4})s$/, ([, y]) => `${y} 年代`],
+  // Last, for figures that no rule above has taken: units.ts spells the unit.
+  [new RegExp(`^(?:[A-G]♯?, )?[-−\\d.,+×– ]+(?:°C|m/s|(?:${UNIT})[²³]?)$`), ([s]) => s],
+  [/^(.*\d) nm$/, ([s]) => s],
 ];
