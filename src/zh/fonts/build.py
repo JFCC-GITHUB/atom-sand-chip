@@ -20,7 +20,7 @@ HERE = Path(__file__).parent
 SELECTORS = 0xE01E0
 
 get = lambda url: urllib.request.urlopen(url).read()
-text = ''.join((HERE.parent / f).read_text('utf8') for f in ('strings.ts', 'index.ts'))
+text = ''.join((HERE.parent / f).read_text('utf8') for f in ('strings.ts', 'index.ts', 'units.ts'))
 # The grown-up text is not drawn in this font, so only what children see counts.
 text += ''.join(row[-1] for row in json.loads((HERE.parent / 'site.json').read_text('utf8')))
 chars = sorted(set(re.findall(r'[\u3400-\u9fff]', text)))

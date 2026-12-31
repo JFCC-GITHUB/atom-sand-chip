@@ -6,6 +6,8 @@ import site from '../src/zh/site.json';
 import { ROWS } from '../src/zh/strings';
 import page from '../index.html?raw';
 import { said, stays } from './zh-said';
+import { UNIT } from '../src/zh/units';
+import { ALL } from '../src/catalogue';
 
 const files = import.meta.glob<string>(['../src/ui/*.ts', '../src/main.ts'], { query: '?raw', import: 'default', eager: true });
 
@@ -72,6 +74,7 @@ const RARE = ['A slightly larger atom than silicon. It squeezes the channel, whi
 const all = [...RARE, ...onStages, ...shared];
 
 const SELECTOR = 0xe01e0;
+const ALL_NAMES = ALL.map((e) => e.name);
 /** Each character with the reading the font will draw beside it. */
 const sounds = (s: string) => s.replace(/([\u3400-\u9fff])([\u{e01e0}-\u{e01ef}]?)/gu, (_, c: string, pick: string) => `${c}(${(font as Record<string, string[]>)[c]?.[pick ? pick.codePointAt(0)! - SELECTOR : 0] ?? '?'})`);
 
@@ -102,16 +105,20 @@ describe('Chinese', () => {
     expect(translate('1.4 trillion', false)).toBe('1.4 兆');
     expect(translate('2.3 million', false)).toBe('230 萬');
   });
-  it('spells out nanometres', () => {
-    for (const [en, want] of [['20 nm', '20 奈米'], ['Samsung 2 nm', 'Samsung 2 奈米'], ['2016, 16 nm', '2016 年，16 奈米']]) expect(translate(en, false)?.replaceAll('\u00a0', ' ')).toBe(want);
-    expect(all.filter((s) => /(\d\s?|每 )nm/.test(translate(s, false) ?? ''))).toEqual([]);
+  it('spells out units, and leaves those in names', () => {
+    const pairs = [['20 nm', '20 奈米'], ['Samsung 2 nm', 'Samsung 2 奈米'], ['2016, 16 nm', '2016 年，16 奈米'], ['12 × 12 mm', '12 × 12 毫米'], ['10 mm²', '10 平方毫米'], ['70 m/s', '每秒 70 公尺'], ['C, 262 Hz', 'C, 262 赫茲'], ['1103 (1 Kb DRAM), opened up', '打開的 1103 (1 Kb DRAM)']];
+    for (const [en, want] of pairs) expect(translate(en, false)?.replaceAll('\u00a0', ' ')).toBe(want);
+    const left = new RegExp(`(\\d[ \\u00a0]|每 )(${UNIT}|°C)[²³]?(?![A-Za-z])`);
+    // Product names may hold units: those are left out before looking.
+    const bare = (s: string) => ALL_NAMES.reduce((t, n) => t.replaceAll(n, ''), s.replace(/產品名稱：[^。]*/, ''));
+    expect(all.map((s) => bare(translate(s, false) ?? '')).filter((s) => left.test(s))).toEqual([]);
   });
   it('leaves unknown text alone', () => {
     expect(translate('A sentence nobody has translated.', true)).toBeUndefined();
     expect(translate('About 12 mm across, with a rim', false)).toBeUndefined();
   });
   it('finds text whose spaces were glued', () => {
-    expect(translate('300\u00a0mm across, 0.775\u00a0mm thick', false)).toBe('直徑 300 mm，厚 0.775 mm');
+    expect(translate('300\u00a0mm across, 0.775\u00a0mm thick', false)).toBe('直徑 300\u00a0毫米，厚 0.775\u00a0毫米');
   });
 });
 

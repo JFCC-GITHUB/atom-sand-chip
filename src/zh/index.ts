@@ -1,5 +1,6 @@
 import { FALLING, READINGS } from './readings';
 import { ROWS, RULES, type Row } from './strings';
+import { keep, units } from './units';
 
 type Lang = 'zh' | 'en';
 type Age = 'adult' | 'kid';
@@ -51,7 +52,8 @@ export const sentences = (en: string) => en.replace(/([.?!:])\s+(?=[A-Z0-9“])/
 function chinese(en: string, kid: boolean): string | undefined {
   const whole = lookup(en, kid);
   if (whole !== undefined) return whole;
-  const piece = (p: string) => chinese(p, kid) ?? p;
+  // What has no Chinese is mostly a name, and stays just as it is.
+  const piece = (p: string) => chinese(p, kid) ?? keep(p);
   for (const [re, f] of RULES) {
     const m = re.exec(en);
     if (m) return f(m, piece, kid);
@@ -63,13 +65,10 @@ function chinese(en: string, kid: boolean): string | undefined {
   return all.includes(undefined) ? undefined : all.join('');
 }
 
-/** Chinese spells out nanometres, also in figures that are otherwise the same in both languages. */
-const nano = (s: string) => s.replace(/nm([²³])/g, (_, p) => `${p === '²' ? '平方' : '立方'}奈米`).replace(/(\d)[ \u00a0]?nm(?![A-Za-z])/g, '$1\u00a0奈米').replace(/奈米 (?=[\u3400-\u9fff])/g, '奈米');
-
 /** The Chinese for one English text, or undefined where there is none yet. */
 export function translate(en: string, kid: boolean): string | undefined {
   const s = chinese(en.replaceAll('\u00a0', ' ').trim(), kid);
-  return s && (kid ? read(nano(s)) : nano(s));
+  return s && (kid ? read(units(s)) : units(s));
 }
 
 const stored = (key: string) => {

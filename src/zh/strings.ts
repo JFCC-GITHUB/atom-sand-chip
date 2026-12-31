@@ -1,3 +1,5 @@
+import { keep, UNIT } from './units';
+
 /** English as the original writes it, then the grown-up text, then the children's text where it differs. */
 export type Row = [en: string, zh: string, kid?: string];
 
@@ -141,9 +143,9 @@ export const RULES: [RegExp, (m: string[], t: (s: string) => string, kid: boolea
   [/^([\d.]+) per cm²$/, ([, n]) => `每 cm² 有 ${n} 個`],
   [/^([\d,]+) whole chips fit\. ([\d,]+) of them work, or (\d+)%\.$/, ([, all, good, pct], _, kid) => (kid ? `一片可以放 ${all} 顆晶粒，其中 ${good} 顆是好的，也就是 ${pct}%。` : `放得下 ${all} 顆完整的晶粒，其中 ${good} 顆是好的，良率（Yield）${pct}%。`)],
   [/^Received (.+?)(\.?)$/, ([, letters, end]) => `收到 ${letters}${end && '。'}`],
-  [/^(.+), (taken apart|opened up)$/, ([, chip, how]) => `${how === 'opened up' ? '打開' : '拆開'}的 ${chip}`],
+  [/^(.+), (taken apart|opened up)$/, ([, chip, how]) => `${how === 'opened up' ? '打開' : '拆開'}的 ${keep(chip)}`],
   // Catalogue chips. Names of companies and products stay as they are.
-  [/^(?:(.*?) )?Sold as (.+)\.$/, ([, before, names], t) => `${before ? t(before) : ''}產品名稱：${names.replace(/ and others$/, ' 等')}。`],
+  [/^(?:(.*?) )?Sold as (.+)\.$/, ([, before, names], t) => `${before ? t(before) : ''}產品名稱：${keep(names.replace(/ and others$/, ''))}${names.endsWith(' and others') ? ' 等' : ''}。`],
   [new RegExp(`^(.+) (${NOUNS}), (\\d{4})\\.$`), ([, maker, noun, year]) => `${maker} 的${NOUN[noun]}，${year} 年。`],
   [new RegExp(`^An? (${NOUNS}) from (\\d{4})\\.$`), ([, noun, year]) => `${year} 年的${NOUN[noun]}。`],
   [/^(?:(.+), )?(\d{4}), (process unknown|[\d.]+ (?:nm|µm)|18A)$/, ([, maker, year, made]) => `${maker ? `${maker}，` : ''}${year} 年，${process(made)}`],
@@ -157,6 +159,7 @@ export const RULES: [RegExp, (m: string[], t: (s: string) => string, kid: boolea
   [/^Drawn by (.+?) with (WebGPU|WebGL 2)(?:, (\d+) fps)?\.(?: (.+))?$/, ([, gpu, api, fps, more], t) => `繪圖：${t(gpu)}，${api}${fps ? `，${fps} fps` : ''}。${more ? t(more) : ''}`],
   [/^([\d,]+) chips?$/, ([, n]) => `${n} 顆晶片`],
   [/^(\d{4})s$/, ([, y]) => `${y} 年代`],
-  // Last, for figures that no rule above has taken: index.ts spells the unit.
+  // Last, for figures that no rule above has taken: units.ts spells the unit.
+  [new RegExp(`^(?:[A-G]♯?, )?[-−\\d.,+×– ]+(?:°C|m/s|(?:${UNIT})[²³]?)$`), ([s]) => s],
   [/^(.*\d) nm$/, ([s]) => s],
 ];
