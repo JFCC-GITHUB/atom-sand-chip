@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { keyOf, plain, sentences, translate } from '../src/zh';
+import { apart, keyOf, plain, sentences, translate } from '../src/zh';
 import '../src/zh/site';
 import font from '../src/zh/fonts/readings.json';
 import site from '../src/zh/site.json';
@@ -109,6 +109,13 @@ describe('Chinese', () => {
   it('finds text whose spaces were glued', () => {
     expect(translate('300\u00a0mm across, 0.775\u00a0mm thick', false)).toBe('直徑 300 mm，厚 0.775 mm');
   });
+});
+
+it('moves names on the ruler apart, and no more than it has to', () => {
+  const at = [0, 100, 104, 106, 300];
+  const y = apart(at, at.map(() => 20)).map((d, i) => at[i] + d);
+  for (let i = 1; i < y.length; i++) expect(y[i] - y[i - 1]).toBeGreaterThan(19.8);
+  expect([y[0], y[4]]).toEqual([0, 300]);
 });
 
 describe('zhuyin', () => {

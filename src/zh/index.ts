@@ -147,6 +147,33 @@ export function begin() {
   for (const el of document.querySelectorAll('.loading h1, .loading p')) el.replaceChildren(text(el.textContent!));
 }
 
+/** How far to move each of these so that none touch. `at` are their middles, from top to bottom. */
+export function apart(at: number[], tall: number[]): number[] {
+  const y = [...at];
+  for (let pass = 0; pass < 200; pass++) {
+    let clear = true;
+    for (let i = 1; i < y.length; i++) {
+      const lack = (tall[i - 1] + tall[i]) / 2 - (y[i] - y[i - 1]);
+      if (lack < 0.1) continue;
+      clear = false;
+      y[i - 1] -= lack / 2;
+      y[i] += lack / 2;
+    }
+    if (clear) break;
+  }
+  return y.map((v, i) => v - at[i]);
+}
+
+/** Keeps the names on the ruler from lying over each other. Chinese is taller than the text they were placed for. */
+function tidyRuler() {
+  for (const list of document.querySelectorAll<HTMLElement>('.ruler-stops, .ruler-refs')) {
+    const names = ([...list.children] as HTMLElement[]).sort((a, b) => parseFloat(a.style.top) - parseFloat(b.style.top));
+    const high = list.closest<HTMLElement>('.ruler-track')!.clientHeight;
+    const move = lang === 'en' ? names.map(() => 0) : apart(names.map((n) => (parseFloat(n.style.top) / 100) * high), names.map((n) => n.offsetHeight));
+    names.forEach((n, i) => (n.style.marginTop = `${move[i].toFixed(1)}px`));
+  }
+}
+
 /** The two switches. `changed` redraws what only its owner can. */
 export function switches(changed: () => void): HTMLElement {
   const el = document.createElement('div');
@@ -181,11 +208,18 @@ export function switches(changed: () => void): HTMLElement {
         fresh(document.body);
         if (tab) setTitle(tab);
         changed();
+        tidyRuler();
       };
       box.append(b);
       return [b, name, on] as const;
     });
   });
   draw();
+  // The ruler names new places when the route changes. It is on the page by the next frame.
+  requestAnimationFrame(() => {
+    new MutationObserver(tidyRuler).observe(document.querySelector('.ruler-stops')!, { childList: true });
+    new ResizeObserver(tidyRuler).observe(document.querySelector('.ruler-track')!);
+  });
+  document.fonts.addEventListener('loadingdone', tidyRuler);
   return el;
 }

@@ -72,7 +72,7 @@ export class Labels {
       // Earlier parts win: authors list the important ones first. Crowded labels step upward.
       let cy = y - (extra ? 24 : 30);
       const blocker = () => placed.find(([px, py, pw]) => Math.abs(px - cx) < (pw + tag!.w) / 2 + 6 && Math.abs(py - cy) < 27);
-      for (let k = 0; k < (small || extra ? 1 : 4); k++) {
+      for (let k = 0; k < (small || extra ? 1 : 9); k++) {
         const hit = blocker();
         if (!hit) break;
         cy = hit[1] - 28;

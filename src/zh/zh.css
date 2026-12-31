@@ -19,18 +19,28 @@
 [data-zh='adult'] .analogy { font-size: 14px; line-height: 1.5; }
 [data-zh='adult'] .gpu { font-size: 13px; line-height: 1.5; }
 
-/* switches */
-.zh-switches { position: fixed; z-index: 3; top: 14px; right: 390px; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+/* switches: they sit above the text of the panel, where no label of the picture can be. */
+.zh-switches { position: fixed; z-index: 3; top: 0; right: 0; width: 390px; padding: 14px 20px 8px 56px; display: flex; gap: 8px; background: linear-gradient(270deg, rgb(var(--scrim)) 78%, transparent); }
 .zh-switches div { display: flex; }
-.zh-switches button { padding: 6px 12px; font-size: 14px; line-height: 1.5; background: rgb(var(--scrim) / 0.72); }
+.zh-switches button { padding: 4px 11px; font-size: 14px; line-height: 1.5; white-space: nowrap; background: rgb(var(--scrim) / 0.72); }
 .zh-switches button:first-child { border-radius: 3px 0 0 3px; }
 .zh-switches button:last-child { border-radius: 0 3px 3px 0; margin-left: -1px; }
 .zh-switches button[aria-pressed='true'] { position: relative; background: var(--sodium); color: var(--on-sodium); font-weight: 600; }
+.panel { padding-top: 64px; }
 /* There is no children's version in English. */
 :root:not([data-zh]) .zh-switches div:first-child { display: none; }
-@media (max-width: 1180px) { .zh-switches { right: 330px; } }
-@media (max-width: 860px) { .zh-switches { right: 10px; top: 10px; } }
-@media (max-height: 500px) and (orientation: landscape) { .zh-switches { right: calc(min(40vw, 340px) + 10px); top: 10px; } }
+@media (max-width: 1180px) { .zh-switches { width: 330px; padding-left: 36px; } }
+@media (max-width: 860px) {
+  .zh-switches { left: 0; top: 54%; width: auto; padding: 8px 20px 4px; background: rgb(var(--scrim)); }
+  .panel { padding-top: 52px; }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .zh-switches { left: auto; top: 0; width: 40vw; max-width: 340px; padding: 8px 14px 4px 18px; background: rgb(var(--scrim)); }
+  .panel { padding-top: 50px; }
+}
+
+/* ruler: names wrap before they reach the footer. index.ts moves apart those that would touch. */
+[data-zh] .ruler-stops button { max-width: 133px; white-space: normal; }
 
 /* The children's version: every character carries its zhuyin on the right, so it needs room. */
 [data-zh='kid'] body { font-family: 'Bpmf GenSeki Gothic', 'Archivo Variable', 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', system-ui, sans-serif; font-size: 24px; line-height: 1.75; }
@@ -38,7 +48,9 @@
 [data-zh='kid'] .panel h1 { font-size: 34px; font-stretch: 100%; line-height: 1.4; }
 [data-zh='kid'] .panel h2 { font-size: 28px; line-height: 1.5; }
 [data-zh='kid'] .panel .readout { font-size: 22px; }
-[data-zh='kid'] :is(.actions button, .zh-switches button) { font-size: 20px; line-height: 1.5; padding: 5px 10px; white-space: nowrap; }
+[data-zh='kid'] .actions button { font-size: 20px; line-height: 1.5; padding: 5px 10px; white-space: nowrap; }
+[data-zh='kid'] .zh-switches { padding-left: 44px; gap: 6px; }
+[data-zh='kid'] .zh-switches button { font-size: 16px; padding: 4px 8px; }
 [data-zh='kid'] .facts div { flex-wrap: wrap; justify-content: flex-start; gap: 0 16px; }
 [data-zh='kid'] .facts :is(dt, dd) { flex: 0 1 auto; max-width: 100%; text-align: left; }
 [data-zh='kid'] .finder li small { font-size: 19px; }
@@ -50,34 +62,38 @@
   [data-zh='kid'] .panel .readout { font-size: 24px; }
   [data-zh='kid'] .footer { right: 480px; }
   [data-zh='kid'] .footer::before { right: -480px; }
-  [data-zh='kid'] .zh-switches { right: 480px; }
+  [data-zh='kid'] .zh-switches { width: 480px; }
+  [data-zh='kid'] .zh-switches button { font-size: 18px; }
 }
 /* The labels are placed for a height of about 27 px. */
-[data-zh='kid'] .tag { font-size: 19px; line-height: 27px; padding: 0 6px; }
+[data-zh='kid'] .tag { font-size: 18px; line-height: 26px; padding: 0 5px; }
 [data-zh='kid'] .tag.extra { font-size: 16px; line-height: 22px; }
 [data-zh='kid'] .peek b { font-size: 24px; line-height: 1.5; }
 [data-zh='kid'] .analogy { font-size: 18px; line-height: 1.6; max-width: 24em; }
 [data-zh='kid'] .gpu { font-size: 16px; line-height: 1.6; max-width: none; }
-[data-zh='kid'] .ruler-stops button { font-size: 18px; }
-[data-zh='kid'] .ruler-refs span { font-size: 16px; line-height: 1.3; }
+[data-zh='kid'] .ruler-stops button { font-size: 16px; }
+[data-zh='kid'] .ruler-refs span { font-size: 14px; line-height: 1.3; }
 [data-zh='kid'] .loading p { max-width: 24em; }
 @media (max-width: 860px) {
-  [data-zh='kid'] .panel { padding: 16px 16px 24px 20px; }
-  [data-zh='kid'] body { font-size: 22px; line-height: 1.7; }
+  [data-zh='kid'] .panel { padding: 46px 16px 24px 20px; }
+  [data-zh='kid'] .zh-switches { padding-left: 20px; }
+  [data-zh='kid'] body { font-size: 22px; line-height: 1.66; }
   [data-zh='kid'] .panel h1 { font-size: 28px; }
   [data-zh='kid'] .panel h2 { font-size: 25px; }
   [data-zh='kid'] .panel .readout { font-size: 21px; }
-  [data-zh='kid'] .tag { font-size: 18px; }
-  [data-zh='kid'] :is(.actions button, .zh-switches button) { font-size: 18px; padding: 4px 8px; }
+  [data-zh='kid'] .tag { font-size: 17px; }
+  [data-zh='kid'] .actions button { font-size: 18px; padding: 4px 8px; }
 }
 [data-zh] .caption { line-height: 19px; }
 /* A phone held sideways has little height, so a story has to fit in about fifteen short lines. */
 @media (max-height: 500px) and (orientation: landscape) {
   [data-zh='adult'] body { font-size: 16px; line-height: 1.65; }
   [data-zh='kid'] body { font-size: 20px; line-height: 1.6; }
-  [data-zh='kid'] .panel { padding: 12px max(14px, env(safe-area-inset-right)) 16px 16px; }
+  [data-zh='kid'] .panel { padding: 46px max(14px, env(safe-area-inset-right)) 16px 16px; }
+  [data-zh='kid'] .zh-switches { padding: 6px 14px 4px 16px; }
+  [data-zh='kid'] .zh-switches button { font-size: 15px; padding: 3px 7px; }
   [data-zh='kid'] .panel h1 { font-size: 25px; }
   [data-zh='kid'] .panel h2 { font-size: 23px; }
   [data-zh='kid'] .tag { font-size: 17px; }
-  [data-zh='kid'] :is(.actions button, .zh-switches button) { font-size: 17px; padding: 3px 8px; }
+  [data-zh='kid'] .actions button { font-size: 17px; padding: 3px 8px; }
 }
