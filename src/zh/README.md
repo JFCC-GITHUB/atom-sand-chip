@@ -31,7 +31,7 @@
 | `src/ui/footer.ts` | `set()` 開頭用 `zh()`；「Move」按鈕的 `title` 用 `attr()` |
 | `src/main.ts` | 分頁標題用 `setTitle()`；`app.append()` 加上 `switches()` |
 | `scripts/e2e.mjs` | 開頁前選英文，因為腳本用英文找按鈕 |
-| `README.md` | 一行連結 |
+| `README.md` | 標題下方的中文連結，以及「About this fork」引言區塊；其餘都是原作者的內容 |
 
 每一格畫面都會更新的文字，是先翻譯再和 `textContent` 比較，而且翻譯結果會記住，所以沒有變化時不會重寫。
 
