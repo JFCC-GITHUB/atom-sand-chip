@@ -105,8 +105,8 @@ export function text(en: string, finish = (s: string) => s): Text {
   texts.set(node, () => finish(zh(en)));
   return node;
 }
-/** For narrow places, which have no room for the English name after a term. */
-export const brief = (s: string) => s.replace(/（[A-Za-z][^）]*）/g, '');
+/** For narrow places, which have no room for what stands in brackets after a term. */
+export const brief = (s: string) => s.replace(/（[^）]*）/g, '');
 
 /** `setAttribute` that translates the ones people read or hear. */
 export function attr(el: Element, k: string, v: string) {
