@@ -8,6 +8,15 @@
 
 ![工作檯：知名晶片依真實比例並排，從整片晶圓大小的，到手機裡的](docs/screenshots/bench.webp)
 
+## 大人版和孩子版
+
+目前「從沙子到晶片」（`#/wafer`）整頁和共用介面有中文，其他頁先保留英文。畫面上方可以切換大人版、孩子版、中文、English。
+
+| 大人版 | 孩子版（有注音） |
+| --- | --- |
+| ![大人版：長晶](docs/screenshots/zh/pc-adult-1.webp) | ![孩子版：長晶](docs/screenshots/zh/pc-kid-1.webp) |
+| <img src="docs/screenshots/zh/phone-adult-8.webp" width="260" alt="手機上的大人版"> | <img src="docs/screenshots/zh/phone-kid-8.webp" width="260" alt="手機上的孩子版"> |
+
 ## 一次完整的下降
 
 一口氣鑽進 GeForce RTX 5090：
