@@ -2,6 +2,17 @@
 
 [正體中文說明](README.zh-TW.md)
 
+> **About this fork.** It adds Traditional Chinese, as used in Taiwan, to [robertwt7/chipsimulator](https://github.com/robertwt7/chipsimulator). The 3D scenes are the original author's, unchanged. Everything below this box is the original README.
+>
+> **Open it:** <https://jfcc-github.github.io/atom-sand-chip/>, or go straight to [how a wafer becomes chips](https://jfcc-github.github.io/atom-sand-chip/#/wafer).
+>
+> - **Language:** the page opens in Chinese. The switch at the top changes to English at any time, and the browser remembers it.
+> - **Two versions in Chinese:** one for adults, and one for children with shorter text, larger type and zhuyin (bopomofo) beside every character. Both keep the English technical terms.
+> - **What is translated:** all eight steps of the wafer page, and the shared interface (buttons, hints, ruler, search, footer, loading screen). Other pages still show their own text in English.
+> - **Keeping up with the original:** the translations, zhuyin, font and styles live in [`src/zh/`](src/zh/README.md), with short hooks in the original files. A sentence without a translation shows in English, and `npx vitest run zh` lists what is missing on the wafer page and in the shared interface. The steps for merging updates are in [`src/zh/README.md`](src/zh/README.md) (in Chinese).
+> - **Publishing:** every push to `master` builds the site and puts it on GitHub Pages.
+> - **Zhuyin font:** [Bpmf GenSeki Gothic](https://github.com/ButTaiwan/bpmfvs) by But Ko, cut down to the characters in use, under the [SIL Open Font License 1.1](src/zh/fonts/LICENSE-Gen.txt). The licenses of the code and the chip records are unchanged; see [License](#license).
+
 Pick a real chip and zoom from the bench down to the nucleus of a single silicon atom in one continuous move. About 1,900 chips are here, from 1964 to 2026.
 
 ![The bench: well-known chips at true relative size, from a wafer-sized one to phone chips](docs/screenshots/bench.webp)
