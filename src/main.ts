@@ -10,6 +10,7 @@ import { Labels } from './ui/labels';
 import { Panel, sampler } from './ui/panel';
 import { Ruler } from './ui/ruler';
 import { setTitle, switches } from './zh';
+import './zh/site';
 
 const app = document.getElementById('app')!;
 // The loading screen is in the page itself, so it shows while this script is still on its way.

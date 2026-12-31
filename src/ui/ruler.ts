@@ -1,7 +1,7 @@
 import type { Engine } from '../engine/engine';
 import { formatLength } from '../engine/units';
 import { clamp } from '../engine/zoom';
-import { attr } from '../zh';
+import { attr, brief, text as say } from '../zh';
 import { h } from './dom';
 
 const TOP = 1.3; // 20 m
@@ -105,7 +105,7 @@ export class Ruler {
               this.engine.stopTour();
               this.engine.flyTo(s.def.id);
             },
-          }, s.def.short),
+          }, say(s.def.short, brief)),
         ),
       );
     }
