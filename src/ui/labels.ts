@@ -1,5 +1,6 @@
 import type { Engine } from '../engine/engine';
 import type { Part } from '../engine/types';
+import { version, zh } from '../zh';
 import { h } from './dom';
 
 interface Tag {
@@ -20,7 +21,7 @@ export class Labels {
   constructor(private engine: Engine, private open: (p: Part) => void) {}
 
   update() {
-    const id = this.engine.current.def.id;
+    const id = this.engine.current.def.id + version();
     if (id !== this.stage) {
       this.stage = id;
       this.tags.clear();
@@ -102,8 +103,8 @@ export class Labels {
     el.hidden = !at || (i === 1 && (at.x < left || at.x > wide - right || at.y < 0 || at.y > high));
     if (el.hidden || !part || !at) return;
     const [name, brief] = el.children;
-    if (name.textContent !== part.name) name.textContent = part.name;
-    if (brief.textContent !== (part.brief ?? '')) brief.textContent = part.brief ?? '';
+    if (name.textContent !== zh(part.name)) name.textContent = zh(part.name);
+    if (brief.textContent !== zh(part.brief ?? '')) brief.textContent = zh(part.brief ?? '');
     const [w, tall] = [el.offsetWidth, el.offsetHeight];
     const cx = Math.max(left + 8 + w / 2, Math.min(wide - right - 8 - w / 2, at.x));
     const cy = Math.max(6, Math.min(high - tall - 6, at.y - tall - 12));

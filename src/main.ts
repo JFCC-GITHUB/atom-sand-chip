@@ -9,6 +9,7 @@ import { Footer } from './ui/footer';
 import { Labels } from './ui/labels';
 import { Panel, sampler } from './ui/panel';
 import { Ruler } from './ui/ruler';
+import { setTitle, switches } from './zh';
 
 const app = document.getElementById('app')!;
 // The loading screen is in the page itself, so it shows while this script is still on its way.
@@ -45,7 +46,7 @@ async function start() {
   const fromHash = () => location.hash.replace(/^#\/?/, '');
   if (registry.has(fromHash())) engine.jump(fromHash());
   await engine.init((k) => (bar.style.transform = `scaleX(${k})`));
-  app.append(engine.canvas, labels.el, ruler.el, panel.el, footer.el);
+  app.append(engine.canvas, labels.el, ruler.el, panel.el, footer.el, switches(() => panel.render()));
   const point = attachInput(engine, open);
 
   const sideways = matchMedia('(max-height: 500px) and (orientation: landscape)');
@@ -66,7 +67,7 @@ async function start() {
     if (id === lastHash || engine.flying || engine.held) return;
     lastHash = id;
     history.replaceState(null, '', `#/${id}`);
-    document.title = `${title} | Chip Descent`;
+    setTitle(`${title} | Chip Descent`);
   };
   engine.onChange = () => panel.render();
   engine.onFrame = () => {

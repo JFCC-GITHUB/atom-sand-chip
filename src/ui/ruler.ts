@@ -1,6 +1,7 @@
 import type { Engine } from '../engine/engine';
 import { formatLength } from '../engine/units';
 import { clamp } from '../engine/zoom';
+import { attr } from '../zh';
 import { h } from './dom';
 
 const TOP = 1.3; // 20 m
@@ -114,7 +115,7 @@ export class Ruler {
     const text = formatLength(width, 2);
     if (this.readout.textContent !== text) {
       this.readout.textContent = text;
-      this.marker.setAttribute('aria-valuetext', `${text} across, ${current.def.title}`);
+      attr(this.marker, 'aria-valuetext', `${text} across, ${current.def.title}`);
     }
     for (const r of this.refs) r.el.style.opacity = r.y > y - 5.5 && r.y < y + 2 ? '0' : String(clamp(1.1 - Math.abs(r.y - y) / 24, 0, 0.95));
   }

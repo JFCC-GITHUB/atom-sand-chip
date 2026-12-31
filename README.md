@@ -1,5 +1,7 @@
 # Chip Descent
 
+[正體中文說明](README.zh-TW.md)
+
 Pick a real chip and zoom from the bench down to the nucleus of a single silicon atom in one continuous move. About 1,900 chips are here, from 1964 to 2026.
 
 ![The bench: well-known chips at true relative size, from a wafer-sized one to phone chips](docs/screenshots/bench.webp)

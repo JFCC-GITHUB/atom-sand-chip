@@ -1,3 +1,5 @@
+import { attr, text } from '../zh';
+
 /** Keeps a number and its unit on one line. */
 const glue = (s: string) => s.replace(/(\d) (nm|µm|mm|cm|km|pm|m|V|GHz|kHz)(?![a-z])/g, '$1\u00a0$2');
 
@@ -13,8 +15,8 @@ export function h<K extends keyof HTMLElementTagNameMap>(
   for (const [k, v] of Object.entries(props)) {
     if (v === undefined || v === false) continue;
     if (k.startsWith('on')) el.addEventListener(k.slice(2).toLowerCase(), v as EventListener);
-    else el.setAttribute(k, v === true ? '' : String(v));
+    else attr(el, k, v === true ? '' : String(v));
   }
-  el.append(...children.filter((c): c is Node | string => !!c).map((c) => (typeof c === 'string' ? glue(c) : c)));
+  el.append(...children.filter((c): c is Node | string => !!c).map((c) => (typeof c === 'string' ? text(c, glue) : c)));
   return el;
 }
